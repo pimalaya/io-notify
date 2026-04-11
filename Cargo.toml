@@ -1,0 +1,43 @@
+[package]
+name = "io-notification"
+description = "I/O-free notification client library"
+version = "0.0.1"
+authors = ["Clément DOUIN <pimalaya.org@posteo.net>"]
+rust-version = "1.88"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+categories = ["api-bindings", "os"]
+keywords = ["io-free", "coroutine", "runtime", "notification", "notify"]
+homepage = "https://pimalaya.org"
+documentation = "https://docs.rs/io-notification/latest/io_process"
+repository = "https://github.com/pimalaya/io-notification"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = []
+std = ["notify-rust/d"]
+tokio = ["notify-rust/z"]
+
+[[example]]
+name = "std_notify"
+required-features = ["std"]
+
+[[example]]
+name = "tokio_notify"
+required-features = ["tokio"]
+
+[dev-dependencies]
+env_logger = "0.11"
+tempfile = "3.20"
+tokio = { version = "1", features = ["full"] }
+
+[dependencies]
+log = { version = "0.4", default-features = false }
+notify-rust = { version = "4", default-features = false, optional = true }
+thiserror = "2"
+
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+tokio = { version = "1", default-features = false, features = ["rt"] }
