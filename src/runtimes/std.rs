@@ -1,19 +1,26 @@
 //! Synchronous process runtime backed by [`std::process`].
 
-use notify_rust::{Notification, error::Result};
+use notify_rust::error::Result;
 
-use crate::io::{NotificationInput, NotificationOutput};
+use crate::{
+    io::{NotifyInput, NotifyOutput},
+    notification::Notification,
+};
 
-/// Notificationes a [`NotificationInput`] request synchronously using
+/// Notificationes a [`NotifInput`] request synchronously using
 /// [`std::notification`].
-pub fn handle(input: NotificationInput) -> Result<NotificationOutput> {
+pub fn handle(input: NotifyInput) -> Result<NotifyOutput> {
     match input {
-        NotificationInput::Notify { summary, body } => notify(summary, body),
+        NotifyInput::Send(notif) => notify(notif),
     }
 }
 
 /// Spawns a notification and waits for its exit status.
-pub fn notify(summary: String, body: String) -> Result<NotificationOutput> {
-    Notification::new().summary(&summary).body(&body).show()?;
-    Ok(NotificationOutput::Notified)
+pub fn notify(notif: Notification) -> Result<NotifyOutput> {
+    notify_rust::Notification::new()
+        .summary(&notif.summary)
+        .body(&notif.body)
+        .show()?;
+
+    Ok(NotifyOutput::Sent)
 }

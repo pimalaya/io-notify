@@ -1,6 +1,6 @@
-# I/O Notification [![Documentation](https://img.shields.io/docsrs/io-notification?style=flat&logo=docs.rs&logoColor=white)](https://docs.rs/io-notification/latest/io_notification) [![Matrix](https://img.shields.io/badge/chat-%23pimalaya-blue?style=flat&logo=matrix&logoColor=white)](https://matrix.to/#/#pimalaya:matrix.org) [![Mastodon](https://img.shields.io/badge/news-%40pimalaya-blue?style=flat&logo=mastodon&logoColor=white)](https://fosstodon.org/@pimalaya)
+# I/O Notif [![Documentation](https://img.shields.io/docsrs/io-notify?style=flat&logo=docs.rs&logoColor=white)](https://docs.rs/io-notify/latest/io_notify) [![Matrix](https://img.shields.io/badge/chat-%23pimalaya-blue?style=flat&logo=matrix&logoColor=white)](https://matrix.to/#/#pimalaya:matrix.org) [![Mastodon](https://img.shields.io/badge/news-%40pimalaya-blue?style=flat&logo=mastodon&logoColor=white)](https://fosstodon.org/@pimalaya)
 
-**I/O-free** notification client library written in Rust
+**I/O-free** notify client library written in Rust
 
 This library provides an I/O-agnostic abstraction over notification operations — spawning commands, waiting for exit status, and collecting output — based on three concepts:
 
@@ -8,24 +8,24 @@ This library provides an I/O-agnostic abstraction over notification operations �
 
 A coroutine is an *I/O-free*, *resumable* and *composable* state machine. It **emits I/O requests** without performing any I/O itself, and **receives I/O responses** to make progress. A coroutine is terminated when it stops emitting I/O requests.
 
-*See available coroutines at [./src/coroutines](https://github.com/pimalaya/io-notification/tree/master/src/coroutines).*
+*See available coroutines at [./src/coroutines](https://github.com/pimalaya/io-notify/tree/master/src/coroutines).*
 
 ### Runtime
 
 A runtime contains all the I/O logic. It is responsible for **notificationing I/O requests** and returning the corresponding I/O responses. A runtime targets a specific execution model (blocking std, async Tokio).
 
-*See available runtimes at [./src/runtimes](https://github.com/pimalaya/io-notification/tree/master/src/runtimes).*
+*See available runtimes at [./src/runtimes](https://github.com/pimalaya/io-notify/tree/master/src/runtimes).*
 
 ### Loop
 
-The loop is the glue between coroutines and runtimes. It drives the coroutine forward by feeding each `NotificationOutput` back as the next argument, until the coroutine terminates.
+The loop is the glue between coroutines and runtimes. It drives the coroutine forward by feeding each `NotifOutput` back as the next argument, until the coroutine terminates.
 
 ## Examples
 
 ### Spawn a command and get its exit status (blocking)
 
 ```rust,ignore
-use io_notification::{
+use io_notif::{
     command::Command,
     coroutines::spawn::{Spawn, SpawnResult},
     runtimes::std::handle,
@@ -50,7 +50,7 @@ let status = loop {
 ### Spawn a command and collect its output (async)
 
 ```rust,ignore
-use io_notification::{
+use io_notif::{
     command::Command,
     coroutines::spawn_out::{SpawnOut, SpawnOutResult},
     runtimes::tokio::handle,
@@ -72,7 +72,7 @@ let (status, stdout, stderr) = loop {
 };
 ```
 
-*See complete examples at [./examples](https://github.com/pimalaya/io-notification/blob/master/examples).*
+*See complete examples at [./examples](https://github.com/pimalaya/io-notify/blob/master/examples).*
 
 ## More examples
 

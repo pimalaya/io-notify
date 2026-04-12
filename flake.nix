@@ -1,5 +1,5 @@
 {
-  description = "I/O-free notification client library written in Rust";
+  description = "I/O-free notify client library written in Rust";
 
   inputs = {
     nixpkgs = {

@@ -1,6 +1,6 @@
 //! Process input and output.
 
-use alloc::string::String;
+use crate::notification::Notification;
 
 /// Process input emitted by [coroutines] and processed by [runtimes].
 ///
@@ -11,9 +11,9 @@ use alloc::string::String;
 /// [coroutines]: crate::coroutines
 /// [runtimes]: crate::runtimes
 #[derive(Debug)]
-pub enum NotificationInput {
+pub enum NotifyInput {
     /// Request to spawn a process and wait for its exit status.
-    Notify { summary: String, body: String },
+    Send(Notification),
 }
 
 /// Process output returned by [runtimes] after processing a
@@ -24,7 +24,7 @@ pub enum NotificationInput {
 ///
 /// [runtimes]: crate::runtimes
 #[derive(Debug)]
-pub enum NotificationOutput {
+pub enum NotifyOutput {
     /// Response to a [`ProcessInput::Spawn`] request.
-    Notified,
+    Sent,
 }

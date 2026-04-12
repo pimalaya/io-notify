@@ -7,4 +7,4 @@
 //! [`ProcessInput`]: crate::io::ProcessInput
 //! [runtimes]: crate::runtimes
 
-pub mod notify;
+pub mod send;

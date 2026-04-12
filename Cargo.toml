@@ -1,6 +1,6 @@
 [package]
-name = "io-notification"
-description = "I/O-free notification client library"
+name = "io-notify"
+description = "I/O-free notify client library"
 version = "0.0.1"
 authors = ["Clément DOUIN <pimalaya.org@posteo.net>"]
 rust-version = "1.88"
@@ -9,8 +9,8 @@ license = "MIT OR Apache-2.0"
 categories = ["api-bindings", "os"]
 keywords = ["io-free", "coroutine", "runtime", "notification", "notify"]
 homepage = "https://pimalaya.org"
-documentation = "https://docs.rs/io-notification/latest/io_process"
-repository = "https://github.com/pimalaya/io-notification"
+documentation = "https://docs.rs/io-notify/latest/io_notify"
+repository = "https://github.com/pimalaya/io-notify"
 
 [package.metadata.docs.rs]
 all-features = true
@@ -20,24 +20,26 @@ rustdoc-args = ["--cfg", "docsrs"]
 default = []
 std = ["notify-rust/d"]
 tokio = ["notify-rust/z"]
+serde = ["dep:serde"]
+vendored = ["notify-rust?/d_vendored"]
 
 [[example]]
-name = "std_notify"
+name = "std_send"
 required-features = ["std"]
 
 [[example]]
-name = "tokio_notify"
+name = "tokio_send"
 required-features = ["tokio"]
 
 [dev-dependencies]
 env_logger = "0.11"
-tempfile = "3.20"
 tokio = { version = "1", features = ["full"] }
+
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+tokio = { version = "1", default-features = false, features = ["rt"] }
 
 [dependencies]
 log = { version = "0.4", default-features = false }
 notify-rust = { version = "4", default-features = false, optional = true }
-thiserror = "2"
-
-[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
-tokio = { version = "1", default-features = false, features = ["rt"] }
+serde = { version = "1", default-features = false, features = ["derive"], optional = true }
+thiserror = { version = "2", default-features = false }
