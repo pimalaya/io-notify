@@ -13,5 +13,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
-      - run: cargo run --features std --example std_notify
-      - run: cargo run --features tokio --example tokio_notify
+      - run: cargo run --features std --example std_send
+      - run: cargo run --features tokio --example tokio_send
