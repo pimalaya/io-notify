@@ -7,7 +7,11 @@
 }:
 
 let
-  inherit (pkgs) cargo-deny dbus pkg-config;
+  inherit (pkgs)
+    cargo-deny
+    cargo-llvm-cov
+    cargo-tarpaulin
+    ;
 
   shell = pimalaya.mkShell {
     inherit
@@ -20,16 +24,9 @@ let
 
 in
 shell.overrideAttrs (prev: {
-  LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [
-    dbus
-  ];
-
-  nativeBuildInputs = (prev.nativeBuildInputs or [ ]) ++ [
-    pkg-config
-  ];
-
   buildInputs = (prev.buildInputs or [ ]) ++ [
     cargo-deny
-    dbus
+    cargo-llvm-cov
+    cargo-tarpaulin
   ];
 })
