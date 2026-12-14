@@ -173,3 +173,28 @@ impl<V: Vocab> NotifyAsk for Io<V> {
         Yielding::new(params, |reply| reply)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    extern crate std;
+
+    use core::error::Error;
+
+    use alloc::string::ToString;
+    use std::io;
+
+    use crate::NotifySendError;
+
+    #[test]
+    fn a_failure_keeps_the_host_error_whole() {
+        let err = io::Error::new(io::ErrorKind::ConnectionRefused, "no bus");
+        let err = NotifySendError::failed(err);
+
+        assert!(matches!(err, NotifySendError::Failed(_)));
+        assert_eq!(err.to_string(), "Notification request failed");
+
+        let source = err.source().unwrap().downcast_ref::<io::Error>().unwrap();
+        assert_eq!(source.kind(), io::ErrorKind::ConnectionRefused);
+        assert_eq!(source.to_string(), "no bus");
+    }
+}

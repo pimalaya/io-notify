@@ -1,14 +1,13 @@
 //! # Notification request
 //!
 //! The notification asked reaches the host whole and its reply the
-//! coroutine, a host without a notification service or failing reaches the
-//! coroutine as its error, which goes on, and the request forwards through
-//! a layer.
+//! coroutine, a host without a notification service reaches the coroutine
+//! as its error, which goes on, and the request forwards through a layer. A
+//! host error kept whole is pinned by the unit tests of src/lib.rs.
 
 use std::{
     error::Error,
     future::Future,
-    io,
     pin::{Pin, pin},
 };
 
@@ -123,23 +122,6 @@ fn a_host_without_a_service_says_so_and_the_coroutine_goes_on() {
     assert!(err.source().is_none());
     assert!(second.is_ok());
     assert_eq!(shown.len(), 2);
-}
-
-#[test]
-fn a_failure_keeps_the_host_error_whole() {
-    let coroutine = send(Io::<Desktop>::new(), alarm("tea"));
-    let (output, _) = host(coroutine, |_| {
-        let err = io::Error::new(io::ErrorKind::ConnectionRefused, "no bus");
-        Err(NotifySendError::failed(err))
-    });
-
-    let err = output.unwrap_err();
-    assert!(matches!(err, NotifySendError::Failed(_)));
-    assert_eq!(err.to_string(), "Notification request failed");
-
-    let source = err.source().unwrap().downcast_ref::<io::Error>().unwrap();
-    assert_eq!(source.kind(), io::ErrorKind::ConnectionRefused);
-    assert_eq!(source.to_string(), "no bus");
 }
 
 /// A layer over `App` answering the logs itself and passing the
