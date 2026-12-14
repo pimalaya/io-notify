@@ -83,6 +83,8 @@ fn main() {
 
 ## Usage
 
+A coroutine imports `io_notify::NotifyAsk` with its bound: the method it calls on `Io` comes from `NotifyAsk`, and rustc finds it only with the trait in scope (E0599 otherwise).
+
 See documentation at [docs.rs](https://docs.rs/io-notify/latest/io_notify).
 
 ## Examples
